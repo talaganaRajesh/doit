@@ -1,50 +1,99 @@
-# Welcome to your Expo app 👋
+# DoIt - Smart Task Alarm App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile app that combines to-do lists with alarm functionality. Set task reminders that actually ring like an alarm!
 
-## Get started
+## Features
 
-1. Install dependencies
+- ⏰ Create task alarms with custom times
+- 📝 Optional task titles
+- 🔔 Real notification alarms (not just silent notifications)
+- ✅ Mark tasks as complete
+- 🗑️ Delete tasks
+- 📱 Works on both iOS and Android
+- 💾 Persistent storage using AsyncStorage
 
-   ```bash
-   npm install
-   ```
+## Getting Started
 
-2. Start the app
+### Prerequisites
 
-   ```bash
-   npx expo start
-   ```
+- Node.js (v14 or higher)
+- Expo CLI
+- iOS Simulator or Android Emulator (or Expo Go app on your phone)
 
-In the output, you'll find options to open the app in a
+### Installation
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. Install dependencies:
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Start the development server:
+```bash
+npm start
+```
 
-## Learn more
+3. Run on your preferred platform:
+```bash
+npm run ios     # For iOS
+npm run android # For Android
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## How to Use
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. **Add a Task**: Tap the blue "+" button at the bottom right
+2. **Enter Details**: 
+   - Add a task name (optional)
+   - Select date and time
+   - Tap "Save Task"
+3. **Manage Tasks**:
+   - View all tasks in the main screen
+   - Tap checkmark to complete a task
+   - Tap trash icon to delete a task
+4. **Receive Alarms**: When the scheduled time arrives, you'll get a notification with sound
 
-## Join the community
+## Tech Stack
 
-Join our community of developers creating universal apps.
+- **Framework**: React Native with Expo
+- **UI Library**: React Native Paper
+- **Navigation**: Expo Router
+- **Storage**: AsyncStorage
+- **Notifications**: Expo Notifications
+- **Date Handling**: date-fns
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project Structure
+
+```
+├── app/                    # Expo Router screens
+│   ├── (tabs)/            # Tab navigation
+│   │   ├── index.tsx      # Home screen with task list
+│   │   └── _layout.tsx    # Tab layout
+│   └── _layout.tsx        # Root layout
+├── components/            # Reusable components
+│   ├── add-task-modal.tsx # Modal for adding tasks
+│   └── task-card.tsx      # Task list item component
+├── storage/              # Data persistence
+│   └── taskStorage.ts    # AsyncStorage operations
+├── types/                # TypeScript types
+│   └── task.ts           # Task interface
+├── utils/                # Utility functions
+│   ├── notificationManager.ts  # Notification scheduling
+│   └── timeUtils.ts      # Time formatting helpers
+└── assets/               # Images and sounds
+```
+
+## Permissions
+
+The app requires the following permissions:
+- **Notifications**: To display alarm notifications
+- **Exact Alarms** (Android): To trigger alarms at precise times
+
+## Development
+
+Built with ❤️ using:
+- React Native 0.81
+- Expo SDK 54
+- TypeScript
+
+## License
+
+MIT
